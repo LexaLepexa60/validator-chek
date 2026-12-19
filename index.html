@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Учёт валидаторов</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <noscript><p style="padding:20px">Для работы приложения необходим JavaScript.</p></noscript>
+
+  <!-- Заставка до определения статуса авторизации -->
+  <div id="splash" class="splash">Загрузка…</div>
+
+  <!-- Экран авторизации. Пока вход не выполнен, интерфейс базы данных не отображается. -->
+  <div id="login-screen" class="login hidden">
+    <form id="login-form" class="login-card" autocomplete="on">
+      <div class="login-title">Учёт валидаторов</div>
+      <div class="login-sub">Вход в систему</div>
+      <div id="login-error" class="alert hidden" role="alert"></div>
+      <label class="field">
+        <span class="lbl">Имя пользователя</span>
+        <input type="text" name="login" autocomplete="username" autocapitalize="none" spellcheck="false" required autofocus>
+      </label>
+      <label class="field">
+        <span class="lbl">Пароль</span>
+        <input type="password" name="password" autocomplete="current-password" required>
+      </label>
+      <button type="submit" class="btn primary wide">Войти</button>
+    </form>
+  </div>
+
+  <!-- Рабочая область (строится только после успешного входа) -->
+  <div id="app" class="hidden">
+    <header class="topbar">
+      <div class="brand">Учёт валидаторов</div>
+      <div class="topbar-right">
+        <span class="user">Пользователь: <b id="user-name"></b></span>
+        <button type="button" id="logout-btn" class="btn ghost">Выйти</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="toolbar">
+        <div class="search">
+          <input type="search" id="search" placeholder="Поиск: серийный №, САМ, IP, телефон, SIM, подразделение, прошивка…" autocomplete="off">
+          <select id="search-field" aria-label="Поле поиска"></select>
+          <button type="button" id="search-clear" class="btn">Сбросить</button>
+        </div>
+        <div class="toolbar-right">
+          <span id="count" class="muted"></span>
+          <button type="button" id="refresh-btn" class="btn icon" title="Обновить данные" aria-label="Обновить"></button>
+          <button type="button" id="add-btn" class="btn primary big">+ Добавить валидатор</button>
+        </div>
+      </section>
+
+      <section class="grid-panel">
+        <table class="grid">
+          <thead>
+            <tr>
+              <th class="c-toggle"></th>
+              <th data-sort="serial_number">Серийный номер</th>
+              <th data-sort="department">Подразделение</th>
+              <th data-sort="ip_address">IP-адрес</th>
+              <th data-sort="firmware_version">Прошивка</th>
+              <th>Сводка</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+        <div id="empty" class="empty hidden"></div>
+      </section>
+    </main>
+  </div>
+
+  <datalist id="dept-list"></datalist>
+  <div id="modal-root"></div>
+  <div id="toasts" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
